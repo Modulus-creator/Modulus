@@ -1,0 +1,14 @@
+/node_modules
+/.next
+/out
+/build
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+.env*.local
+/_legacy_site
+
+# Local source / reference material — not part of the deployed site
+/pictures to use
+/reference websites
+/.idea

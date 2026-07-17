@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//Users/artinzainalpour/.claude/**)",
+      "Read(//private/tmp/**)",
+      "Bash(curl -sL \"https://api.github.com/repos/anthropics/skills/contents/skills/frontend-design\")",
+      "Bash(mkdir -p ~/.claude/skills/frontend-design)",
+      "Read(//Users/artinzainalpour/.claude/skills/**)",
+      "Bash(curl -sL -o SKILL.md \"https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md\")",
+      "Bash(curl -sL -o LICENSE.txt \"https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/LICENSE.txt\")",
+      "Bash(curl -sL \"https://api.github.com/repos/nextlevelbuilder/ui-ux-pro-max-skill/contents/\")",
+      "Bash(curl -sL \"https://api.github.com/repos/nextlevelbuilder/ui-ux-pro-max-skill/contents/.claude/skills\")",
+      "Bash(curl -sL \"https://api.github.com/repos/nextlevelbuilder/ui-ux-pro-max-skill/contents/src/ui-ux-pro-max\")",
+      "Bash(curl -sL \"https://raw.githubusercontent.com/nextlevelbuilder/ui-ux-pro-max-skill/main/package.json\")",
+      "Bash(curl -sL \"https://raw.githubusercontent.com/nextlevelbuilder/ui-ux-pro-max-skill/main/skill.json\")",
+      "Bash(npm view *)",
+      "Bash(curl -sL \"https://raw.githubusercontent.com/nextlevelbuilder/ui-ux-pro-max-skill/main/README.md\")",
+      "Bash(grep -iA3 -m5 \"npx\\\\|npm\\\\|install\")",
+      "Bash(npx -y ui-ux-pro-max-cli@latest init --help)",
+      "Bash(npx -y ui-ux-pro-max-cli@latest init --ai claude --global --force)",
+      "Read(//Users/artinzainalpour/.claude/skills/ui-ux-pro-max/**)",
+      "Bash(echo \"=== Global skills \\(~/.claude/skills/\\) ===\"; ls -1 ~/.claude/skills/; echo; echo \"=== Any project-local skills in cwd? ===\"; ls -1 /Users/artinzainalpour/code/Modulus/fakka/.claude/skills/ 2>/dev/null || echo \"none\")"
+    ]
+  }
+}

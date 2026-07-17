@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: #f5f0ea;
+  --ink: #1b2a48;
+  --ink-deep: #141f38;
+  --rose: #c8878f;
+  --champagne: #dbcdba;
+}
+
+/* Lenis manages scroll; native smooth-scroll off to avoid conflict */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--rose);
+  color: #fff;
+}
+
+/* Visible keyboard focus — only on keyboard nav */
+:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(27, 42, 72, 0.28);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(27, 42, 72, 0.5);
+  background-clip: content-box;
+}
+
+@layer components {
+  .site-x {
+    @apply mx-auto w-full max-w-site px-5 sm:px-8 lg:px-12;
+  }
+
+  /* Mono technical callout — the "drawing label" voice */
+  .callout {
+    @apply flex items-center gap-3 font-mono text-[0.6rem] uppercase tracking-callout text-rose;
+  }
+  .callout::before {
+    content: "";
+    @apply h-px w-8 bg-current opacity-70;
+  }
+
+  /* Blueprint measurement grid — whisper-quiet on paper */
+  .blueprint {
+    background-image: linear-gradient(
+        to right,
+        rgba(27, 42, 72, 0.045) 1px,
+        transparent 1px
+      ),
+      linear-gradient(to bottom, rgba(27, 42, 72, 0.045) 1px, transparent 1px);
+    background-size: 72px 72px;
+  }
+  .blueprint-dark {
+    background-image: linear-gradient(
+        to right,
+        rgba(219, 205, 186, 0.06) 1px,
+        transparent 1px
+      ),
+      linear-gradient(to bottom, rgba(219, 205, 186, 0.06) 1px, transparent 1px);
+    background-size: 72px 72px;
+  }
+
+  /* Dimension line — used as section divider (tick-capped measure line) */
+  .dimension-line {
+    @apply relative h-px w-full bg-champagne;
+  }
+  .dimension-line::before,
+  .dimension-line::after {
+    content: "";
+    @apply absolute top-1/2 h-2 w-px -translate-y-1/2 bg-champagne;
+  }
+  .dimension-line::before {
+    left: 0;
+  }
+  .dimension-line::after {
+    right: 0;
+  }
+
+  /* Editorial grade for photography — unifies imagery into one look */
+  .img-grade {
+    filter: saturate(0.88) contrast(1.02) brightness(0.99);
+  }
+}
+
+/* Print-head sweep — a rose line travels the row on hover (spec-sheet feel) */
+@keyframes print-sweep {
+  0% {
+    top: 0;
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+.group:hover .print-line {
+  animation: print-sweep 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
