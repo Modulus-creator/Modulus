@@ -19,8 +19,7 @@ export function Preloader() {
     const duration = 2300;
     const tick = (now: number) => {
       const p = Math.min(1, (now - start) / duration);
-      // ease-out
-      const eased = 1 - Math.pow(1 - p, 3);
+      const eased = 1 - Math.pow(1 - p, 3); // ease-out
       setCount(Math.round(eased * 100));
       if (p < 1) {
         raf = requestAnimationFrame(tick);
@@ -29,10 +28,21 @@ export function Preloader() {
       }
     };
     raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+
+    // Safety net: never let the loader get stuck (e.g. if rAF is throttled
+    // in a background tab) — force it to clear after a hard maximum.
+    const safety = setTimeout(() => {
+      setCount(100);
+      setDone(true);
+    }, 4000);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(safety);
+    };
   }, [reduce]);
 
-  // lock scroll while loading
+  // Lock scroll while loading.
   useEffect(() => {
     document.body.style.overflow = done ? "" : "hidden";
     return () => {
@@ -44,18 +54,18 @@ export function Preloader() {
     <AnimatePresence>
       {!done && (
         <motion.div
-          className="grain fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-ink"
+          className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-ink-deep"
           exit={{ opacity: 0 }}
           transition={{ duration: 0.6, ease: [0.65, 0, 0.35, 1] }}
         >
-          <div className="grid-lines-dark absolute inset-0 opacity-40" />
+          <div className="blueprint-dark absolute inset-0 opacity-50" />
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1 }}
             className="relative z-10 flex flex-col items-center gap-6"
           >
-            <div className="font-serif text-3xl font-light tracking-[0.5em] text-offwhite sm:text-4xl">
+            <div className="font-display text-3xl font-light tracking-[0.4em] text-paper sm:text-4xl">
               MODUL<span className="text-rose">U</span>S
             </div>
             <div className="h-px w-40 overflow-hidden bg-white/10">

@@ -1,3 +1,4 @@
+import { Preloader } from "@/components/sections/preloader";
 import { Nav } from "@/components/sections/nav";
 import { Hero } from "@/components/sections/hero";
 import { Services } from "@/components/sections/services";
@@ -10,6 +11,7 @@ import { Footer } from "@/components/sections/footer";
 export default function Home() {
   return (
     <>
+      <Preloader />
       <Nav />
       <main>
         <Hero />

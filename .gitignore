@@ -12,3 +12,5 @@ next-env.d.ts
 /pictures to use
 /reference websites
 /.idea
+.vercel
+.env*
