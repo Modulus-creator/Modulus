@@ -14,10 +14,8 @@ in any order, with no code changes.
 | Dealership Keychains     | Automotive    | `dealership-keychains.jpg`                 |
 | Custom Mechanical Parts  | Functional    | `custom-mechanical-parts.jpg`              |
 | Restaurant Table Numbers | Branding      | `restaurant-table-numbers.jpg`             |
-| Show Car Trim Piece      | Automotive    | `show-car-trim-piece.jpg`                  |
 | Replacement Gear Set     | Functional    | `replacement-gear-set.jpg`                 |
 | Architectural Scale Model| Architecture  | `architectural-scale-model.jpg`            |
-| Cosplay Helmet Build     | Art & Cosplay | `cosplay-helmet-build.jpg`                 |
 
 ## Rules that make it reliable
 
