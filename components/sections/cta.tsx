@@ -102,27 +102,27 @@ export function CTA() {
 
           <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:gap-10">
             <a
-              href="tel:+16477171387"
+              href="tel:+16477688151"
               className="group flex items-center gap-3 border-b border-white/15 pb-2 transition-colors hover:border-rose"
             >
               <Phone className="h-4 w-4 text-rose" strokeWidth={1.6} />
               <span className="font-mono text-sm tracking-[0.04em] text-paper">
-                +1 (647) 717-1387
+                +1 (647) 768-8151
               </span>
             </a>
             <a
-              href="mailto:info@modulus3d.ca"
+              href="mailto:modulus.print3d@gmail.com"
               className="group flex items-center gap-3 border-b border-white/15 pb-2 transition-colors hover:border-rose"
             >
               <Mail className="h-4 w-4 text-rose" strokeWidth={1.6} />
               <span className="font-mono text-sm tracking-[0.04em] text-paper">
-                info@modulus3d.ca
+                modulus.print3d@gmail.com
               </span>
             </a>
           </div>
 
           <a
-            href="mailto:info@modulus3d.ca"
+            href="mailto:modulus.print3d@gmail.com"
             className="group mt-12 inline-flex items-center gap-3 bg-rose px-8 py-4 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-ink-deep transition-colors duration-300 hover:bg-rose-soft"
           >
             Get in touch

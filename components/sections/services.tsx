@@ -66,7 +66,13 @@ export function Services() {
       <div className="blueprint pointer-events-none absolute inset-0 opacity-60" />
       <div className="site-x relative">
         {/* Sheet header */}
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <motion.div
+          initial={reduced ? undefined : { opacity: 0, y: 22 }}
+          whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.8, ease }}
+          className="flex flex-col justify-between gap-6 md:flex-row md:items-end"
+        >
           <div>
             <p className="callout">Services · Capabilities</p>
             <h2 className="mt-6 max-w-2xl font-display text-[clamp(2.1rem,4.5vw,3.6rem)] font-light leading-[1.05] text-ink">
@@ -80,7 +86,7 @@ export function Services() {
             Sheet 01: from raw file to finished part, every job runs through the
             same engineered process.
           </p>
-        </div>
+        </motion.div>
 
         {/* Spec-sheet rows */}
         <div className="mt-14 border-t border-champagne sm:mt-20">

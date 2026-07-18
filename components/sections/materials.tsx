@@ -53,7 +53,7 @@ const materials: Material[] = [
   },
   {
     name: "Specialty & Exotic",
-    desc: "Wood, marble, copper, glow. If it exists, we'll run it.",
+    desc: "Wood, marble, copper, glow. If we can source it, we can print it.",
     tags: ["Ask Us"],
     surface:
       "conic-gradient(from 0deg, #c9a86c, #a9764a, #dcc6a2, #8fae97, #c78a63, #c9a86c)",
@@ -93,7 +93,13 @@ export function Materials() {
       <div className="blueprint pointer-events-none absolute inset-0 opacity-50" />
       <div className="site-x relative">
         {/* header */}
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <motion.div
+          initial={reduced ? undefined : { opacity: 0, y: 22 }}
+          whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.8, ease }}
+          className="flex flex-col justify-between gap-6 md:flex-row md:items-end"
+        >
           <div>
             <p className="callout">Materials · Library</p>
             <h2 className="mt-6 max-w-2xl font-display text-[clamp(2.1rem,4.5vw,3.6rem)] font-light leading-[1.05] text-ink">
@@ -103,10 +109,10 @@ export function Materials() {
             </h2>
           </div>
           <p className="max-w-xs font-mono text-[0.62rem] uppercase leading-relaxed tracking-[0.12em] text-graphite/80">
-            Six families, matched to what each part has to do. If a filament
-            exists, we can run it.
+            Six material families, matched to what each part actually has to
+            do.
           </p>
-        </div>
+        </motion.div>
 
         {/* card grid */}
         <div className="mt-14 grid grid-cols-1 gap-px overflow-hidden border border-champagne bg-champagne sm:mt-20 sm:grid-cols-2 lg:grid-cols-3">

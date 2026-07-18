@@ -20,7 +20,6 @@ const categories = [
   "Automotive",
   "Functional",
   "Architecture",
-  "Art & Cosplay",
 ];
 
 const projects: Project[] = [
@@ -53,32 +52,18 @@ const projects: Project[] = [
     src: "/portfolio/restaurant-table-numbers.jpg",
   },
   {
-    id: 5,
-    title: "Show Car Trim Piece",
-    category: "Automotive",
-    blurb: "A bespoke interior trim piece for a show build, printed in ASA.",
-    src: "/portfolio/show-car-trim-piece.jpg",
-  },
-  {
     id: 6,
     title: "Replacement Gear Set",
     category: "Functional",
-    blurb: "Out-of-production gears reverse-engineered and reprinted to fit.",
+    blurb: "Out-of-production gears remodelled and reprinted to fit.",
     src: "/portfolio/replacement-gear-set.jpg",
   },
   {
     id: 7,
     title: "Architectural Scale Model",
     category: "Architecture",
-    blurb: "A precise scale model for an architecture studio's client pitch.",
+    blurb: "A scale model built for an architecture and design studio.",
     src: "/portfolio/architectural-scale-model.jpg",
-  },
-  {
-    id: 8,
-    title: "Cosplay Helmet Build",
-    category: "Art & Cosplay",
-    blurb: "A wearable helmet build, printed in sections and finished for paint.",
-    src: "/portfolio/cosplay-helmet-build.jpg",
   },
 ];
 
@@ -122,14 +107,25 @@ function Placeholder({ p, large }: { p: Project; large?: boolean }) {
  */
 function ProjectImage({ p, large }: { p: Project; large?: boolean }) {
   const [loaded, setLoaded] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
+
+  // If the file exists and was already cached before React attached onLoad,
+  // the event never fires — so check `complete` on mount and reveal it.
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth > 0) setLoaded(true);
+  }, []);
+
   return (
     <div className="relative h-full w-full">
       <Placeholder p={p} large={large} />
       <img
+        ref={imgRef}
         src={p.src}
         alt={p.title}
         loading="lazy"
         onLoad={() => setLoaded(true)}
+        onError={() => setLoaded(false)}
         className={`img-grade absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
           loaded ? "opacity-100" : "opacity-0"
         }`}
@@ -289,7 +285,13 @@ export function Portfolio() {
       <div className="blueprint pointer-events-none absolute inset-0 opacity-60" />
       <div className="site-x relative">
         {/* header */}
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <motion.div
+          initial={reduced ? undefined : { opacity: 0, y: 22 }}
+          whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.8, ease }}
+          className="flex flex-col justify-between gap-6 md:flex-row md:items-end"
+        >
           <div>
             <p className="callout">Portfolio · Selected Work</p>
             <h2 className="mt-6 max-w-2xl font-display text-[clamp(2.1rem,4.5vw,3.6rem)] font-light leading-[1.05] text-ink">
@@ -301,7 +303,7 @@ export function Portfolio() {
           <p className="max-w-xs font-mono text-[0.62rem] uppercase leading-relaxed tracking-[0.12em] text-graphite/80">
             Filter by category. Every piece designed and printed in-house.
           </p>
-        </div>
+        </motion.div>
 
         {/* filter bar */}
         <div className="mt-10 flex flex-wrap gap-2">

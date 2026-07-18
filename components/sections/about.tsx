@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from "motion/react";
 const pillars = [
   {
     title: "Precision First",
-    desc: "Every print tuned, tested, and verified. Dimensional accuracy, surface quality, structural integrity, checked on every piece, no exceptions.",
+    desc: "Every print tuned, tested, and verified. Dimensional accuracy, surface quality, and structural integrity, checked on every piece.",
   },
   {
     title: "Functional & Beautiful",
@@ -13,7 +13,7 @@ const pillars = [
   },
   {
     title: "No Minimum. No Barriers.",
-    desc: "One piece or a hundred. We take on any scale. You bring the idea; we'll figure out the best way to make it happen.",
+    desc: "One piece or a hundred. You bring the idea; we'll work out the best way to make it.",
   },
   {
     title: "Engineering Mindset",
@@ -127,11 +127,10 @@ export function About() {
             <span className="italic text-rose">Serious</span> precision.
           </h2>
           <p className="mt-8 max-w-md font-sans text-[0.98rem] leading-relaxed text-mist">
-            We run on Bambu Lab hardware, the same technology used by
-            professional engineering studios. Every order gets hands-on
-            attention from people who genuinely care about the result. No
-            factory lines. No impersonal service. Just exceptional parts,
-            delivered.
+            We run on Bambu Lab hardware, known for its precision and
+            consistency. Every order gets hands-on attention from people who
+            genuinely care about the result. No factory lines, no impersonal
+            service. Just well-made parts, delivered.
           </p>
         </motion.div>
 

@@ -51,18 +51,18 @@ export function Footer() {
             <ul className="mt-5 space-y-3">
               <li>
                 <a
-                  href="tel:+16477171387"
+                  href="tel:+16477688151"
                   className="font-mono text-sm text-mist transition-colors hover:text-paper"
                 >
-                  +1 (647) 717-1387
+                  +1 (647) 768-8151
                 </a>
               </li>
               <li>
                 <a
-                  href="mailto:info@modulus3d.ca"
+                  href="mailto:modulus.print3d@gmail.com"
                   className="font-mono text-sm text-mist transition-colors hover:text-paper"
                 >
-                  info@modulus3d.ca
+                  modulus.print3d@gmail.com
                 </a>
               </li>
             </ul>

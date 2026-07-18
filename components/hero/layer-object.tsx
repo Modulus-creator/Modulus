@@ -247,7 +247,7 @@ export default function LayerObject({
           alpha: true,
           powerPreference: "high-performance",
         }}
-        camera={{ position: [0, 0.5, 5.6], fov: 42 }}
+        camera={{ position: [0, 0.5, 6.4], fov: 42 }}
         style={{ touchAction: "pan-y" }}
         onCreated={({ gl }) => {
           gl.domElement.addEventListener(

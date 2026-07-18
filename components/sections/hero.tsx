@@ -103,7 +103,7 @@ export function Hero() {
               Precision 3D · Design Studio
             </motion.p>
 
-            <h1 className="mt-7 font-display text-[clamp(2.9rem,7.2vw,6rem)] font-light leading-[1.0] tracking-[-0.01em] text-ink">
+            <h1 className="mt-6 font-display text-[clamp(2.4rem,min(6.6vw,12vh),5.6rem)] font-light leading-[1.02] tracking-[-0.01em] text-ink">
               {["Engineered for", "those", "who demand more."].map((line, i) => (
                 <span
                   key={i}
@@ -154,7 +154,7 @@ export function Hero() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 1, delay: 1.2, ease }}
-              className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-3 font-mono text-[0.62rem] uppercase tracking-[0.12em] text-graphite/80"
+              className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 font-mono text-[0.62rem] uppercase tracking-[0.12em] text-graphite/80"
             >
               {stats.map((s, i) => (
                 <div key={s.label} className="flex items-center gap-2">

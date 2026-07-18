@@ -42,7 +42,7 @@ export function Nav() {
         className={cn(
           "fixed inset-x-0 top-0 z-[200] transition-colors duration-500",
           scrolled
-            ? "border-b border-ink/10 bg-paper/85 backdrop-blur-xl"
+            ? "border-b border-ink/10 bg-paper/95 backdrop-blur-xl"
             : "border-b border-transparent bg-transparent"
         )}
       >
@@ -71,11 +71,11 @@ export function Nav() {
 
           <div className="flex items-center gap-3">
             <a
-              href="tel:+16477171387"
+              href="tel:+16477688151"
               className="hidden items-center gap-2 border border-ink/20 px-4 py-2 font-mono text-[0.66rem] tracking-[0.05em] text-ink transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-paper sm:flex"
             >
               <Phone className="h-3 w-3" />
-              +1 (647) 717-1387
+              +1 (647) 768-8151
             </a>
             <button
               aria-label="Open menu"
@@ -132,11 +132,11 @@ export function Nav() {
                 </motion.a>
               ))}
               <a
-                href="tel:+16477171387"
+                href="tel:+16477688151"
                 className="mt-8 flex items-center gap-2 font-mono text-sm tracking-[0.1em] text-rose-soft"
               >
                 <Phone className="h-4 w-4" />
-                +1 (647) 717-1387
+                +1 (647) 768-8151
               </a>
             </nav>
           </motion.div>

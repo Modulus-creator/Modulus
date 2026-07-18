@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Fraunces, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { SmoothScroll } from "@/components/smooth-scroll";
+import { ExtensionErrorGuard } from "@/components/extension-error-guard";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -64,6 +65,7 @@ export default function RootLayout({
       className={`${fraunces.variable} ${plexSans.variable} ${plexMono.variable}`}
     >
       <body className="bg-paper font-sans text-ink antialiased">
+        <ExtensionErrorGuard />
         <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>
